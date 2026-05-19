@@ -1,6 +1,6 @@
 ---
 name: apple-mail-attachments
-description: List or save attachments from Apple Mail emails using the account configured in apple-mail-config.json. DO NOT use for Gmail — Gmail uses google-workspace-local MCP.
+description: List or save attachments from Apple Mail emails using the account configured in apple-mail-config.json. DO NOT use for Gmail accounts.
 ---
 
 # Apple Mail: List & Save Attachments
@@ -30,10 +30,9 @@ your Gmail accounts?"
 
 ## When NOT to use this skill
 
-**Do NOT use for Gmail attachments.** Gmail-hosted addresses use the
-google-workspace-local MCP instead:
-- `mcp__google-workspace-local__gmail_list_attachments`
-- `mcp__google-workspace-local__gmail_download_attachment`
+**Do NOT use for Gmail attachments.** This skill only drives Apple Mail
+(Mail.app on macOS) via AppleScript. Gmail-hosted addresses need a
+Gmail-specific tool.
 
 ## How it works
 
@@ -159,4 +158,4 @@ On success, both scripts print to stdout and exit 0. Errors print
   for that.
 - Send attachments. Use `apple-mail-draft-new` to compose an
   email with attachments.
-- Anything in Gmail — use `mcp__google-workspace-local__gmail_*` tools.
+- Anything in Gmail (different tooling).

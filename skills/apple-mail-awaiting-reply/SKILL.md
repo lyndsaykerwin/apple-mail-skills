@@ -1,6 +1,6 @@
 ---
 name: apple-mail-awaiting-reply
-description: Answer "who am I waiting on" against the user's Apple Mail (macOS) account configured in apple-mail-config.json. Read-only — surfaces emails the user sent in the last N days that haven't gotten a response yet. Reads a small per-workspace config file for the Mail account name. macOS + Apple Mail only — for Gmail accounts use the google-workspace-local MCP instead.
+description: Answer "who am I waiting on" against the user's Apple Mail (macOS) account configured in apple-mail-config.json. Read-only — surfaces emails the user sent in the last N days that haven't gotten a response yet. Reads a small per-workspace config file for the Mail account name. macOS + Apple Mail only — not for Gmail accounts.
 ---
 
 # Apple Mail: Awaiting Reply
@@ -23,9 +23,9 @@ Trigger on phrases like:
 
 ## When NOT to use this skill
 
-**Do NOT use for Gmail accounts.** Anything at `@gmail.com` or a
-Gmail-hosted custom domain goes through
-`mcp__google-workspace-local__gmail_search` and friends, not this skill.
+**Do NOT use for Gmail accounts.** This skill only drives Apple Mail
+(Mail.app on macOS) via AppleScript. Anything at `@gmail.com` or a
+Gmail-hosted custom domain needs a Gmail-specific tool.
 
 If the account is ambiguous, ASK: "Which account — your Apple Mail
 inbox (the one in `apple-mail-config.json`), or one of your Gmail accounts?"
@@ -123,7 +123,7 @@ feels slow, lower `--limit` or `--days`.
 
 - Mutate Mail state (no flagging, marking read/unread, moving, archiving)
 - Send any email
-- Work on Gmail accounts (those use `google-workspace-local` MCP)
+- Work on Gmail accounts (different tooling)
 - Track state between runs (this is a fresh snapshot; the inbox-triage
   sibling is the stateful one)
 - Top-senders / frequency analytics

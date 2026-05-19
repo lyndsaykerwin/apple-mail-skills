@@ -1,6 +1,6 @@
 ---
 name: apple-mail-inbox-triage
-description: Incrementally triage Apple Mail's inbox to surface new emails that need a reply — only messages received since the last successful run. Read-only. Workspace-aware via apple-mail-config.json. macOS + Apple Mail only — for Gmail accounts use the google-workspace-local MCP instead.
+description: Incrementally triage Apple Mail's inbox to surface new emails that need a reply — only messages received since the last successful run. Read-only. Workspace-aware via apple-mail-config.json. macOS + Apple Mail only — not for Gmail accounts.
 ---
 
 # Apple Mail: Inbox Triage (incremental)
@@ -30,11 +30,10 @@ Trigger on phrases like:
 
 ## When NOT to use this skill
 
-**Do NOT use for Gmail accounts.** If the inbox in question is a Google
-account (gmail.com, or a Google Workspace domain that the user reads via
-the Gmail web app), use the `mcp__google-workspace-local__gmail_*` tools
-instead. This skill only knows how to drive Apple Mail (Mail.app on macOS)
-via AppleScript.
+**Do NOT use for Gmail accounts.** This skill only knows how to drive
+Apple Mail (Mail.app on macOS) via AppleScript. If the inbox in question
+is a Google account (gmail.com, or a Google Workspace domain that the
+user reads via the Gmail web app), it needs a Gmail-specific tool.
 
 If it's ambiguous which account the user means, ASK before running.
 
@@ -144,7 +143,7 @@ gospel**.
 
 - Mutate Mail state (no flagging, no marking read/unread, no moving, no archiving)
 - Send any email
-- Work on Gmail accounts (those go through the `google-workspace-local` MCP)
+- Work on Gmail accounts (different tooling)
 - Surface older flagged or unread emails outside the incremental window
 - Answer "who am I waiting on" — that's a sent-side question, different skill
 - Read or modify anything outside the configured Apple Mail account

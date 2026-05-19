@@ -1,6 +1,6 @@
 ---
 name: apple-mail-search
-description: Search and read emails in Apple Mail using the account configured in apple-mail-config.json. Use when the user says things like "find that email from...", "search my inbox for...", "show me unread...", "what did X say...", or "show me the thread about...". Read-only — lists recent inbox messages, searches by subject/sender/body/date/read-status, fetches full content of a single email, or assembles all messages in a thread across INBOX + Sent + Drafts. DO NOT use for Gmail accounts — Gmail goes through the google-workspace-local MCP.
+description: Search and read emails in Apple Mail using the account configured in apple-mail-config.json. Use when the user says things like "find that email from...", "search my inbox for...", "show me unread...", "what did X say...", or "show me the thread about...". Read-only — lists recent inbox messages, searches by subject/sender/body/date/read-status, fetches full content of a single email, or assembles all messages in a thread across INBOX + Sent + Drafts. DO NOT use for Gmail accounts.
 ---
 
 # Apple Mail: Search & Read
@@ -23,10 +23,9 @@ Trigger when the user asks any of:
 
 ## When NOT to use this skill
 
-**Do NOT use for Gmail accounts.** Gmail-hosted addresses use the
-`google-workspace-local` MCP instead
-(`mcp__google-workspace-local__gmail_search`,
-`mcp__google-workspace-local__gmail_read_message`, etc.).
+**Do NOT use for Gmail accounts.** This skill only drives Apple Mail
+(Mail.app on macOS) via AppleScript. Gmail-hosted addresses need a
+Gmail-specific tool.
 
 If the user is ambiguous about which account, ASK: "Which account — your
 Apple Mail inbox (the one in `apple-mail-config.json`), or one of your
@@ -163,7 +162,7 @@ python3 scripts/list_inbox.py "Exchange" --limit 20
 ## What this skill does NOT do
 
 - Send or modify or delete emails (read-only)
-- Touch Gmail (use `mcp__google-workspace-local__gmail_*`)
+- Touch Gmail (different tooling)
 - Search across multiple accounts (one account per invocation)
 - Search attachment contents (the `apple-mail-attachments` skill covers
   attachment listing/saving)

@@ -1,6 +1,6 @@
 ---
 name: apple-mail-organize
-description: Organize emails in Apple Mail using the account configured in apple-mail-config.json — move messages between folders, flag/unflag for follow-up, mark read/unread. Use when the user asks to "archive that newsletter", "flag this for follow-up", "mark all from X as read", "move emails from Y to Z folder", "clean up my inbox", or any other organizing/triage action against their configured inbox. DO NOT use for Gmail — Gmail goes through google-workspace-local MCP. Bulk operations have small default caps and support --dry-run for safety.
+description: Organize emails in Apple Mail using the account configured in apple-mail-config.json — move messages between folders, flag/unflag for follow-up, mark read/unread. Use when the user asks to "archive that newsletter", "flag this for follow-up", "mark all from X as read", "move emails from Y to Z folder", "clean up my inbox", or any other organizing/triage action against their configured inbox. DO NOT use for Gmail accounts. Bulk operations have small default caps and support --dry-run for safety.
 ---
 
 # Apple Mail: Organize (move, flag, mark read/unread)
@@ -22,8 +22,9 @@ Mail inbox:
 
 ## When NOT to use this skill
 
-**Do NOT use for Gmail accounts.** Gmail-hosted addresses use the
-`google-workspace-local` MCP tools instead.
+**Do NOT use for Gmail accounts.** This skill only drives Apple Mail
+(Mail.app on macOS) via AppleScript. Gmail-hosted addresses need a
+Gmail-specific tool.
 
 If the user is ambiguous about which account, ASK: "Which account — your
 Apple Mail inbox (the one in `apple-mail-config.json`), or one of your
@@ -139,4 +140,4 @@ messages back to the user verbatim.
 - Search/list emails — use the `apple-mail-search` skill.
 - Empty trash, delete forever, or any irreversible destructive action.
 - Touch any account other than the one named in argv.
-- Work on Gmail accounts — use the `google-workspace-local` MCP.
+- Work on Gmail accounts (different tooling).

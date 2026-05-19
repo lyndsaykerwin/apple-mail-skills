@@ -1,6 +1,6 @@
 ---
 name: apple-mail-draft-reply
-description: Draft a threaded reply in Apple Mail for the account configured in apple-mail-config.json. Use when the user asks to "draft a reply", "respond to", "write a reply", or "draft a response" to an email they received in Apple Mail. The draft is saved to Drafts with full threading (In-Reply-To, References, "Re:" subject), Mail's auto-quoted prior context with formatting preserved, and the account's signature. The draft is NEVER sent — the user reviews and sends manually. DO NOT use for Gmail accounts — use the google-workspace-local MCP (gmail_create_draft) instead.
+description: Draft a threaded reply in Apple Mail for the account configured in apple-mail-config.json. Use when the user asks to "draft a reply", "respond to", "write a reply", or "draft a response" to an email they received in Apple Mail. The draft is saved to Drafts with full threading (In-Reply-To, References, "Re:" subject), Mail's auto-quoted prior context with formatting preserved, and the account's signature. The draft is NEVER sent — the user reviews and sends manually. DO NOT use for Gmail accounts.
 ---
 
 # Apple Mail: Draft Threaded Reply
@@ -23,8 +23,9 @@ Phrases like:
 
 ## When NOT to use this skill
 
-**Do NOT use for Gmail accounts.** Gmail-hosted addresses use
-`mcp__google-workspace-local__gmail_create_draft` instead.
+**Do NOT use for Gmail accounts.** This skill only drives Apple Mail
+(Mail.app on macOS) via AppleScript. Gmail-hosted addresses need a
+Gmail-specific tool.
 
 If the user is ambiguous about which account, ASK: "Which account — your
 Apple Mail inbox (the one in `apple-mail-config.json`), or one of your
@@ -125,4 +126,4 @@ the inbox is empty (2-arg form), it returns an error message starting with
 - Send emails (the user sends manually from Drafts)
 - Compose new emails (not a reply) — use the `apple-mail-draft-new` skill
 - Search/read emails — use the `apple-mail-search` skill
-- Anything in Gmail — use `mcp__google-workspace-local__*` tools
+- Anything in Gmail (different tooling)

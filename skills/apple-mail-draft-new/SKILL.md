@@ -1,6 +1,6 @@
 ---
 name: apple-mail-draft-new
-description: Compose a NEW (non-reply) email DRAFT in Apple Mail using the account configured in apple-mail-config.json. Use when the user asks to draft, write, or compose a fresh email to someone — NOT a reply to an existing email (use apple-mail-draft-reply for replies). DO NOT use for Gmail — Gmail goes through google-workspace-local MCP. Saves draft to Drafts folder; does NOT send.
+description: Compose a NEW (non-reply) email DRAFT in Apple Mail using the account configured in apple-mail-config.json. Use when the user asks to draft, write, or compose a fresh email to someone — NOT a reply to an existing email (use apple-mail-draft-reply for replies). DO NOT use for Gmail accounts. Saves draft to Drafts folder; does NOT send.
 ---
 
 # Apple Mail: Compose New Email Draft
@@ -29,8 +29,9 @@ Phrases like:
 - **Replies.** If the user is responding to an email they received, use
   `apple-mail-draft-reply` instead — that skill preserves threading
   metadata (In-Reply-To, References, "Re:" subject, auto-quoted body).
-- **Gmail accounts.** Gmail-hosted addresses use
-  `mcp__google-workspace-local__gmail_create_draft` instead.
+- **Gmail accounts.** This skill only drives Apple Mail (Mail.app on
+  macOS) via AppleScript. Gmail-hosted addresses need a Gmail-specific
+  tool.
 - **Sending.** This skill creates a DRAFT only. It NEVER sends. The user
   opens Mail and clicks send manually.
 
@@ -151,4 +152,4 @@ to the user verbatim.
 - Send emails (the user sends manually from Drafts)
 - Reply to existing messages — use `apple-mail-draft-reply` for that
 - Search/read emails — use `apple-mail-search`
-- Anything in Gmail — use `mcp__google-workspace-local__*` tools
+- Anything in Gmail (different tooling)
